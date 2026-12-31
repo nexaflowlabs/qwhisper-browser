@@ -68,7 +68,7 @@ export function CallTypeSetup({
               Choose a preset so replies match your situation.
             </p>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {CALL_TYPES.map((ct) => {
                 const Icon = CALL_ICONS[ct.id];
                 return (
@@ -76,7 +76,7 @@ export function CallTypeSetup({
                     key={ct.id}
                     type="button"
                     onClick={() => onSelectType(ct.id)}
-                    className="qw-tile flex items-center gap-3.5 rounded-2xl p-4 text-left"
+                    className="qw-tile flex min-w-0 items-center gap-3.5 rounded-2xl p-4 text-left"
                   >
                     <div className="qw-icon-badge flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
                       <Icon className="h-5 w-5" />

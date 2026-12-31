@@ -9,8 +9,8 @@ export function AppHeader() {
   const { user, plan, openAuthModal, signOut } = useAuth();
 
   return (
-    <header className="qw-safe-top flex shrink-0 items-center justify-between border-b border-[var(--qw-border-subtle)] bg-[var(--qw-surface)] px-4 py-3 sm:px-6">
-      <Link href="/dashboard/" className="flex items-center focus:outline-none">
+    <header className="qw-safe-top flex shrink-0 items-center justify-between gap-2 border-b border-[var(--qw-border-subtle)] bg-[var(--qw-surface)] px-4 py-3 sm:px-6">
+      <Link href="/dashboard/" className="flex shrink-0 items-center focus:outline-none">
         <img
           src="/assets/qwhisper-logo.webp"
           alt="Qwhisper"

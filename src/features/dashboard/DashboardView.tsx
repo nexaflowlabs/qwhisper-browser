@@ -56,9 +56,9 @@ export function DashboardView() {
         </div>
 
         {/* Desktop 2-column hero layout */}
-        <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-[1.25fr_1fr]">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-[1.25fr_1fr]">
           {heroTool ? (
-            <section className="qw-hero-card flex flex-col justify-between rounded-[20px] p-5 sm:p-7">
+            <section className="qw-hero-card flex min-w-0 flex-col justify-between rounded-[20px] p-5 sm:p-7">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <div className="qw-icon-badge flex h-11 w-11 items-center justify-center rounded-xl sm:h-12 sm:w-12">
@@ -105,9 +105,9 @@ export function DashboardView() {
           ) : null}
 
           {/* Right column on desktop / grouped iOS-style lists on mobile */}
-          <div className="flex flex-col gap-5 lg:gap-3">
+          <div className="flex min-w-0 flex-col gap-5 lg:gap-3">
             {secondaryBrowserTools.length > 0 ? (
-              <div>
+              <div className="min-w-0">
                 <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-[var(--qw-ink-4)] lg:hidden">
                   Also on your phone
                 </div>
@@ -143,7 +143,7 @@ export function DashboardView() {
             ) : null}
 
             {desktopOnlyTools.length > 0 ? (
-              <div>
+              <div className="min-w-0">
                 <div className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-[var(--qw-ink-4)] lg:hidden">
                   On your computer
                 </div>
@@ -182,9 +182,9 @@ export function DashboardView() {
         </div>
 
         {/* Footer theme selector matching Qwhisper Desktop welcome screen */}
-        <footer className="qw-safe-bottom mt-auto flex flex-wrap items-center justify-between gap-3 pt-8 text-xs text-[var(--qw-ink-4)]">
+        <footer className="qw-safe-bottom mt-auto flex flex-wrap items-center justify-between gap-3 pb-4 pt-8 text-xs text-[var(--qw-ink-4)]">
           <span>Qwhisper Web Companion</span>
-          <div className="flex items-center gap-1.5" role="group" aria-label="Theme">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Theme">
             <span>Theme:</span>
             {THEME_OPTIONS.map((opt) => (
               <button

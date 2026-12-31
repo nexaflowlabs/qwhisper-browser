@@ -5,8 +5,10 @@
   "description": "Mobile-compatible web operational companion for Qwhisper desktop",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "dotenvx run -f .env.dev -- next dev",
+    "dev:prod": "dotenvx run -f .env.prod -- next dev",
+    "build": "dotenvx run -f .env.prod -- next build",
+    "build:dev": "dotenvx run -f .env.dev -- next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
@@ -21,6 +23,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
