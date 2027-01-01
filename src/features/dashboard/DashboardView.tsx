@@ -12,8 +12,14 @@ import {
   Mic,
 } from "lucide-react";
 import { getVisibleTools, type ToolDefinition } from "@/config/tools";
+import {
+  DesktopAppSection,
+  DesktopAppToast,
+  useDesktopAppPromo,
+} from "@/components/banners/DesktopAppPromo";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { DesktopOnlyModal } from "@/components/modals/DesktopOnlyModal";
+import { useIsDesktopInstallCompatible } from "@/lib/device";
 import { useTheme, type QwhisperTheme } from "@/modules/theme/ThemeContext";
 
 const ICON_MAP = {
@@ -33,6 +39,10 @@ const THEME_OPTIONS: Array<{ id: QwhisperTheme; label: string; dot: string }> = 
 export function DashboardView() {
   const { theme, setTheme } = useTheme();
   const [selectedDesktopTool, setSelectedDesktopTool] = useState<ToolDefinition | null>(null);
+  const isDesktopCompatible = useIsDesktopInstallCompatible();
+  const { hydrated, dismissed, justDismissed, dismiss } = useDesktopAppPromo();
+  const ready = hydrated && isDesktopCompatible !== null;
+  const showToast = ready && !dismissed;
 
   const visibleTools = getVisibleTools();
   const heroTool = visibleTools.find((t) => t.id === "assistant");
@@ -181,6 +191,14 @@ export function DashboardView() {
           </div>
         </div>
 
+        {/* Docked desktop app section shown after the toast is dismissed */}
+        {ready && dismissed ? (
+          <DesktopAppSection
+            isCompatible={isDesktopCompatible}
+            pulse={justDismissed}
+          />
+        ) : null}
+
         {/* Footer theme selector matching Qwhisper Desktop welcome screen */}
         <footer className="qw-safe-bottom mt-auto flex flex-wrap items-center justify-between gap-3 pb-4 pt-8 text-xs text-[var(--qw-ink-4)]">
           <span>Qwhisper Web Companion</span>
@@ -203,7 +221,23 @@ export function DashboardView() {
             ))}
           </div>
         </footer>
+
+        {/* Bottom spacer while the persistent toast is visible so content is never covered */}
+        <div
+          aria-hidden="true"
+          className={`shrink-0 transition-[height] duration-300 ${
+            showToast ? "h-16 sm:h-[68px]" : "h-0"
+          }`}
+        />
       </main>
+
+      {ready ? (
+        <DesktopAppToast
+          isCompatible={isDesktopCompatible}
+          visible={showToast}
+          onDismiss={dismiss}
+        />
+      ) : null}
 
       <DesktopOnlyModal
         tool={selectedDesktopTool}

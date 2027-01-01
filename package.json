@@ -9,6 +9,8 @@
     "dev:prod": "dotenvx run -f .env.prod -- next dev",
     "build": "dotenvx run -f .env.prod -- next build",
     "build:dev": "dotenvx run -f .env.dev -- next build",
+    "deploy:dev": "npm run build:dev && firebase deploy --only hosting:qwhisper-browser-dev --project qwhisper-dev",
+    "deploy:prod": "npm run build && firebase deploy --only hosting:qwhisper-browser-prod --project qwhisper-fdc25",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"

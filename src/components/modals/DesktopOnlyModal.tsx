@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
-import { Check, ClipboardCheck, Download, FileText, Headset, Keyboard, Mic, X } from "lucide-react";
+import {
+  Check,
+  ClipboardCheck,
+  Copy,
+  Download,
+  FileText,
+  Headset,
+  Keyboard,
+  Mic,
+  X,
+} from "lucide-react";
 import { DOWNLOAD_URL } from "@/config/site";
 import type { ToolDefinition } from "@/config/tools";
+import { useCopyLink, useIsDesktopInstallCompatible } from "@/lib/device";
 
 const ICON_MAP = {
   headset: Headset,
@@ -19,6 +30,10 @@ interface DesktopOnlyModalProps {
 }
 
 export function DesktopOnlyModal({ tool, onClose }: DesktopOnlyModalProps) {
+  const isCompatible = useIsDesktopInstallCompatible();
+  const { copied, copy } = useCopyLink(DOWNLOAD_URL);
+  const displayUrl = DOWNLOAD_URL.replace(/^https?:\/\//, "");
+
   useEffect(() => {
     if (!tool) return;
     const onKey = (e: KeyboardEvent) => {
@@ -81,19 +96,41 @@ export function DesktopOnlyModal({ tool, onClose }: DesktopOnlyModalProps) {
           </ul>
         ) : null}
 
-        <a
-          href={DOWNLOAD_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="qw-btn-primary mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
-        >
-          <Download className="h-4 w-4" />
-          <span>Download Qwhisper Desktop</span>
-        </a>
+        {isCompatible ? (
+          <a
+            href={DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="qw-btn-primary mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+          >
+            <Download className="h-4 w-4" />
+            <span>Install Qwhisper Desktop</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void copy()}
+            className={`qw-btn-primary mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
+              copied ? "qw-btn-copied" : ""
+            }`}
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" strokeWidth={2.5} />
+                <span>Link copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" />
+                <span>Copy download link</span>
+              </>
+            )}
+          </button>
+        )}
 
         <p className="mt-3 text-center text-xs text-[var(--qw-ink-4)]">
           macOS &amp; Windows ·{" "}
-          <span className="text-[var(--qw-accent-soft)]">qwhisperai.com/download</span>
+          <span className="text-[var(--qw-accent-soft)]">{displayUrl}</span>
         </p>
       </div>
     </div>
